@@ -23,3 +23,6 @@
 pip install -r requirements.txt
 streamlit run app.py
 ```
+[![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://venturepulse-ai.streamlit.app/)
+
+**Live Public Dashboard:** [https://venturepulse-ai.streamlit.app/](https://venturepulse-ai.streamlit.app/)
