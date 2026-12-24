@@ -1,15 +1,10 @@
-"""VenturePulse AI — Streamlit Entry Point.
+"""VenturePulse — Streamlit Entry Point.
 
 Preserves both:
   1. Upgraded 3-Tab VenturePulse Dashboard (default, via dashboard.py)
   2. Original 2-Tab Classic View (preserved from the original app.py)
-
-Switchable cleanly from the sidebar while sharing one st.set_page_config()
-and unified cross-version artifact loading from the repository root.
 """
 
-import numpy as np
-import pandas as pd
 import plotly.express as px
 import plotly.graph_objects as go
 import streamlit as st
@@ -124,7 +119,7 @@ def render_classic_view(bundle, df_all, sat_niche, scorecard, knn_pool):
                 f"""<div class="kpi-card kpi-amber">
                   <div class="kpi-label">K-MEANS MARKET SEGMENT</div>
                   <div class="kpi-val" style="font-size:18px;margin-top:6px;">{res['cluster_name']}</div>
-                  <div class="kpi-sub">Niche: <b>{city} • {industry}</b><br/>Stage: <b>{stage} (2026)</b></div>
+                  <div class="kpi-sub">Segment: <b>{city} • {industry}</b><br/>Stage: <b>{stage} (2026)</b></div>
                 </div>""",
                 unsafe_allow_html=True,
             )
@@ -174,7 +169,7 @@ def render_classic_view(bundle, df_all, sat_niche, scorecard, knn_pool):
             inv_df = get_recommended_investors(knn_pool, industry, city, stage, float(target_ask_usd))
             st.subheader(f"Recommended Investors for ${target_ask_usd:,.0f} Ask")
             if not inv_df.empty:
-                st.dataframe(inv_df.drop(columns=["Relevance %"], errors="ignore"), hide_index=True, **ST_FULL_WIDTH)
+                st.dataframe(inv_df, hide_index=True, **ST_FULL_WIDTH)
 
     with tab2:
         st.subheader(f"India Venture Ecosystem Overview (All {len(df_all):,} Deals)")
