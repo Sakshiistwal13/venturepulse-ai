@@ -39,6 +39,18 @@ Early-stage founders often price rounds on gut feel—**overasking** (triggering
    * Searches all **9,074 deals**—achieving **`73.1%` exact `(City × Industry × Stage)` peer match** (`0.199` median log-ticket distance) and ranking active investors by deal count, local hub presence, and ticket-size fit.
 
 ---
+## 💡 Key Findings & Conclusions
+1. **Funding Stage & Recency Dominate Check Size:**
+   * Kruskal-Wallis (`p < 0.0001`) and Permutation Importance confirm that **Funding Stage** (`Series C+`, `Series B`, `Series A`, `Seed`), **Deal Year**, **Investor Count**, and **Tier-1 VC backing** are the strongest predictors of round size.
+   * **Gradient Boosting (`R² = 0.622`, `MdAPE = 55.4%`)** significantly outperforms Linear Regression (`R² = 0.605`, `MdAPE = 57.8%`, **Wilcoxon `p = 0.0165`**) and generalizes cleanly to unseen **2024–2026** deals (`53.7%` MdAPE, `48.2%` coverage).
+2. **Uncertainty Varies Sharply by Stage (Why Stage-Specific Odds Matter):**
+   * **Levene's test (`p = 0.0020`)** proves error variance differs across stages—predictions are tightest at institutional **Series A (`42.4%` MdAPE)** and wider at **Seed (`61.0%`)** / **Pre-Seed (`57.7%`)**, where private traction and founder pedigree aren't captured in public trackers.
+3. **VC Capital Is Concentrated, Leaving Sharp Bottlenecks Elsewhere:**
+   * Across `232,856` approved DPIIT startups and `9,074` funded deals, **Bengaluru E-Commerce & Consumer** reaches the highest VC density (**`37.54%`**, `526 / 1,401`), while **Tier-1 Powerhouse Hubs** average **`25.1%`** funded rate vs. just **`~4%`** in Emerging/Moderate niches.
+4. **Actionable Peer & Investor Discovery:**
+   * Using all `9,074` deals (instead of only disclosed-amount rounds) enables the **KNN matchmaker** to find $\ge 3$ exact `(City × Industry × Stage)` peers **`73.1%`** of the time within a tight **`0.199` median log-ticket distance**.
+
+---
 
 ## 🖥️ Dashboard Structure (`app.py` + `dashboard.py`)
 * **Tab 1 — Round Simulator:** Enter startup profile (or parse a pitch) for P25–P75 raise bands, Market Clearance Odds, What-If counterfactual lift, top same-stage peers, and recommended investors.
