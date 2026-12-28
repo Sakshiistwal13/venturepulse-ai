@@ -71,5 +71,5 @@ streamlit run app.py
 
 ---
 
-## 👥 Capstone Team 17 (TalentSprint Data Analytics)
+## 👥 Team Members
 **Sakshi Istwal** · **Bhagyashree Patil** · **Moonmoon Samal** · **Vaishnavi Shukla**
